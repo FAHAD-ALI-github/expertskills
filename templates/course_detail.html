@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course.title }} - ExpertSkills{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/coursedetails.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section id="course-details">
+        <div class="course-header">
+            <div class="course-info">
+                <h1>{{ course.title }}</h1>
+                <div class="star">
+                    {% for i in "12345" %}
+                        <i class="fas fa-star"></i>
+                    {% endfor %}
+                    <span>({{ course.rating }}/5 • {{ course.total_ratings }} Ratings)</span>
+                </div>
+                <p>{{ course.short_description }}</p>
+            </div>
+            <div class="course-image">
+                <img src="{{ course.picture.url }}" alt="{{ course.title }}">
+            </div>
+        </div>
+
+        <div class="course-details-section">
+            <div class="course-details-content">
+                <h2>Course Description</h2>
+                <p>{{ course.description|linebreaks }}</p>
+                
+                <h2>What You'll Learn</h2>
+                <ul class="curriculum-list">
+                    {% for objective in course.get_learning_objectives_list %}
+                    <li><i class="fas fa-check-circle"></i>{{ objective }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="course-sidebar">
+                <h3>Course Details</h3>
+                <p><strong>Duration:</strong> {{ course.duration }}</p>
+                <p><strong>Lectures:</strong> {{ course.lectures_count }}+ video lessons</p>
+                <p><strong>Access:</strong> {{ course.access_duration }}</p>
+                <p><strong>Skill Level:</strong> {{ course.skill_level }}</p>
+                <div class="price">
+                    {% if course.is_free %}
+                        Free Course
+                    {% else %}
+                        {{ course.price }} PKR
+                    {% endif %}
+                </div>
+                
+                {% if user.is_authenticated %}
+                    {% if is_enrolled %}
+                        <a href="{{ course.youtube_link }}" class="enroll-btn" target="_blank">
+                            Go to Course
+                        </a>
+                        <p class="enrollment-status">✓ You are enrolled in this course</p>
+                    {% else %}
+                        <form method="post" action="{% url 'enroll_course' course.slug %}">
+                            {% csrf_token %}
+                            <button type="submit" class="enroll-btn">Enroll Now</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="enroll-btn">Login to Enroll</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Courses -->
+    <section id="course">
+        <h1>Recommended Courses</h1>
+        <p>Explore our most sought-after courses designed to enhance your skills and advance your career.</p>
+        <div class="course-box">
+          {% for recommended_course in recommended_courses %}
+          <div class="courses">
+            <img src="{{ recommended_course.picture.url }}" alt="{{ recommended_course.title }}" />
+            <div class="details">
+              <span>Updated {{ recommended_course.updated_date|date:"d/m/y" }}</span>
+              <h6>{{ recommended_course.title }}</h6>
+              <div class="star">
+                {% for i in "12345" %}
+                  <i class="fas fa-star"></i>
+                {% endfor %}
+                <span>({{ recommended_course.total_ratings }})</span>
+              </div>
+            </div>
+            <a style="text-decoration: none" href="{{ recommended_course.get_absolute_url }}">
+              <div class="enroll-btn">Enroll now</div>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+    </section>
+
+    <!-- Contact us -->
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <p>Get in touch with us for any inquiries, support, or feedback. We're here to help!</p>
+        <div class="contact-box">
+          <div class="contact-image">
+            <img
+              src="https://img.freepik.com/free-vector/flat-design-illustration-customer-support_23-2148887720.jpg?w=996&t=st=1678294756~exp=1678295356~hmac=fdf1cb1d0bedd5c8095ebce03993e1c685a8b8d25c8db48bd278c26f0a1f46fd"
+              alt="contact us"
+            />
+          </div>
+
+          <div class="form">
+            <form method="post" action="{% url 'contact' %}">
+              {% csrf_token %}
+              <h3>Let us help</h3>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Enter your name" required />
+              <span>Email</span>
+              <input type="email" name="email" placeholder="Enter your Email" required />
+              <span>Message</span>
+              <textarea name="message" placeholder="Enter your message" required></textarea>
+              <div class="send-btn">
+                <button type="submit">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+    </section>
+{% endblock %}

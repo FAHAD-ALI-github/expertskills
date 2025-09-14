@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Server Error - ExpertSkills{% endblock %}
+
+{% block content %}
+    <section id="error-500" style="padding: 50px 5%; min-height: 60vh; text-align: center;">
+        <div class="error-container">
+            <h1 style="font-size: 6em; color: #e74c3c; margin-bottom: 20px;">500</h1>
+            <h2>Server Error</h2>
+            <p>Something went wrong on our end. We're working to fix it!</p>
+            
+            <div style="margin-top: 30px;">
+                <a href="{% url 'home' %}" class="btn btn-primary" style="display: inline-block; padding: 12px 30px; background: #2196F3; color: white; text-decoration: none; border-radius: 5px;">
+                    Go Home
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

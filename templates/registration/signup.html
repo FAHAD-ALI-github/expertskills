@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up - ExpertSkills{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}" />
+{% endblock %}
+
+{% block content %}
+    <section id="signup">
+        <div class="signup-container">
+            <h2>Create Account</h2>
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="name-fields">
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <div class="error">{{ form.name.errors }}</div>
+                    {% endif %}
+                    
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="error">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="error">{{ form.email.errors }}</div>
+                {% endif %}
+                
+                <div class="name-fields">
+                    {{ form.age }}
+                    {% if form.age.errors %}
+                        <div class="error">{{ form.age.errors }}</div>
+                    {% endif %}
+                    
+                    {{ form.institution }}
+                    {% if form.institution.errors %}
+                        <div class="error">{{ form.institution.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <div class="error">{{ form.password1.errors }}</div>
+                {% endif %}
+                
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <div class="error">{{ form.password2.errors }}</div>
+                {% endif %}
+                
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                
+                <button type="submit" class="signup-btn">SIGN UP</button>
+                
+                <div class="login-link">
+                    Already have an account? <a href="{% url 'login' %}">Log In</a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

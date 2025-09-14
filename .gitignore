@@ -1,0 +1,39 @@
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.sqlite3
+*.log
+
+# === Virtual environment ===
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+
+# === Django ===
+db.sqlite3
+/media/
+staticfiles/
+*.pot
+*.py[cod]
+
+# === Django Migrations (you want to ignore them) ===
+*/migrations/*
+!*/migrations/__init__.py
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# === OS Files ===
+.DS_Store
+Thumbs.db
+
+# === Other ===
+*.env

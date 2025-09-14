@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ExpertSkills - Learn Anytime, Anywhere!{% endblock %}
+
+{% block content %}
+    <!-- Home -->
+    <section id="home">
+      <h2>Learn Anytime, Anywhere!</h2>
+      <p>
+        Discover a world of knowledge with our comprehensive courses. Upgrade your skills and achieve your dreams with flexible, high-quality e-learning.
+      </p>
+      <div class="btn">
+        <a class="btn-one" href="#course">Learn more</a>
+        <a class="btn-two" href="#course">Visit Courses</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h1>Awesome Features</h1>
+      <p>Enjoy scholarships, access online courses, and earn globally recognized certifications with ease.</p>
+      <div class="feature-base">
+        <div class="feature-box">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h3>Scholarship Facility</h3>
+          <p>
+            Access financial aid programs designed to support learners and make education affordable.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <i class="fa-solid fa-laptop-code"></i>
+          <h3>Online Courses</h3>
+          <p>
+            Explore a wide range of courses available anytime, anywhere to suit your schedule.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <i class="fa-solid fa-award"></i>
+          <h3>Global Certification</h3>
+          <p>
+            Earn certifications that are recognized worldwide to advance your career goals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="course">
+      <h1>Our Popular Courses</h1>
+      <p>Explore our most sought-after courses designed to enhance your skills and advance your career.</p>
+      <div class="course-box">
+        {% for course in popular_courses %}
+        <div class="courses">
+          <img src="{{ course.picture.url }}" alt="{{ course.title }}" />
+          <div class="details">
+            <span>Updated {{ course.updated_date|date:"d/m/y" }}</span>
+            <h6>{{ course.title }}</h6>
+            <div class="star">
+              {% for i in "12345" %}
+                <i class="fas fa-star"></i>
+              {% endfor %}
+              <span>({{ course.total_ratings }})</span>
+            </div>
+          </div>
+          <a style="text-decoration: none" href="{{ course.get_absolute_url }}">
+            <div class="enroll-btn">Enroll now</div>
+          </a>
+        </div>
+        {% empty %}
+        <div class="no-courses">
+          <p>No courses available at the moment. Please check back later!</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community">
+      <h1>Our Team</h1>
+      <p class="community-para">
+        Meet the dedicated professionals driving innovation and success in education.
+      </p>
+      <div class="expert-box">
+        {% for member in team_members %}
+        <div class="profile">
+          <img
+            src="{% static 'Images/person1.png' %}"
+            alt="profile image"
+          />
+          <h6>{{ member.name }}</h6>
+          <p>{{ member.position }}</p>
+          <div class="social">
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Contact us -->
+    <section id="contact">
+      <h1>Contact Us</h1>
+      <p>Get in touch with us for any inquiries, support, or feedback. We're here to help!</p>
+      <div class="contact-box">
+        <div class="contact-image">
+          <img
+            src="https://img.freepik.com/free-vector/flat-design-illustration-customer-support_23-2148887720.jpg?w=996&t=st=1678294756~exp=1678295356~hmac=fdf1cb1d0bedd5c8095ebce03993e1c685a8b8d25c8db48bd278c26f0a1f46fd"
+            alt="contact us"
+          />
+        </div>
+
+        <div class="form">
+          <form method="post" action="{% url 'contact' %}">
+            {% csrf_token %}
+            <h3>Let us help</h3>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Enter your name" required />
+            <span>Email</span>
+            <input type="email" name="email" placeholder="Enter your Email" required />
+            <span>Message</span>
+            <textarea name="message" placeholder="Enter your message" required></textarea>
+            <div class="send-btn">
+              <button type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+{% endblock %}
